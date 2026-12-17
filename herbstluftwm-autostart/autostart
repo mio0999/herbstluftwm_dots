@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+
+hc() {
+    herbstclient "$@"
+}
+
+hc emit_hook reload
+
+hc keyunbind --all
+
+Mod=Mod4
+
+hc keybind $Mod-Return spawn xterm
+hc keybind $Mod-space spawn j4-dmenu-desktop --dmenu='dmenu -i -l 7 -fn Fixed:pixelsize=13:antialias=false -nb "#ffffe7" -nf "#1a1a1a" -sb "#b12c1a" -sf "#ffffe7"'
+hc keybind $Mod-Shift-s spawn sh -c 'scrot ~/screenshots/%Y%m%d_%Hh%Mm%Ss_scrot.png'
+
+hc keybind $Mod-q close
+hc keybind $Mod-f fullscreen toggle
+hc keybind $Mod-t floating toggle
+hc keybind $Mod-Shift-t set_attr clients.focus.floating toggle
+hc keybind $Mod-Shift-q quit
+hc keybind $Mod-Shift-r reload
+
+hc keybind $Mod-Left  focus left
+hc keybind $Mod-Down  focus down
+hc keybind $Mod-Up    focus up
+hc keybind $Mod-Right focus right
+
+hc keybind $Mod-Shift-Left  shift left
+hc keybind $Mod-Shift-Down  shift down
+hc keybind $Mod-Shift-Up    shift up
+hc keybind $Mod-Shift-Right shift right
+
+hc keybind $Mod-h chain , split bottom 0.5 , focus down
+hc keybind $Mod-v chain , split right 0.5 , focus right
+hc keybind $Mod-r remove
+hc keybind $Mod-Control-space split explode
+hc keybind $Mod-Tab cycle_all +1
+
+resizestep=0.02
+hc keybind $Mod-Control-Left  resize left +$resizestep
+hc keybind $Mod-Control-Down  resize down +$resizestep
+hc keybind $Mod-Control-Up    resize up +$resizestep
+hc keybind $Mod-Control-Right resize right +$resizestep
+
+tag_names=( {1..9} )
+hc rename default "${tag_names[0]}" || true
+for i in "${!tag_names[@]}" ; do
+    hc add "${tag_names[$i]}"
+    key=$((i + 1))
+    hc keybind "$Mod-$key" use_index "$i"
+    hc keybind "$Mod-Shift-$key" move_index "$i"
+done
+
+hc keybind $Mod-F1 spawn ~/.local/bin/brightness down
+hc keybind $Mod-F2 spawn ~/.local/bin/brightness up
+hc keybind $Mod-F3 spawn mixer vol=-5%
+hc keybind $Mod-F4 spawn mixer vol=+5%
+
+hc keybind XF86AudioRaiseVolume spawn mixer vol=+5%
+hc keybind XF86AudioLowerVolume spawn mixer vol=-5%
+hc keybind XF86AudioMute spawn mixer vol.mute=toggle
+hc keybind XF86AudioMicMute spawn mixer mic.mute=toggle
+hc keybind XF86MonBrightnessUp spawn ~/.local/bin/brightness up
+hc keybind XF86MonBrightnessDown spawn ~/.local/bin/brightness down
+
+hc mouseunbind --all
+hc mousebind $Mod-Button1 move
+hc mousebind $Mod-Button2 call set_attr clients.focus.floating toggle
+hc mousebind $Mod-Button3 resize
+
+hc attr theme.tiling.reset 1
+hc attr theme.floating.reset 1
+hc set frame_border_width 0
+hc set show_frame_decorations none
+
+hc attr theme.border_width 6
+hc attr theme.inner_width 3
+hc attr theme.outer_width 3
+hc attr theme.normal.inner_color '#1a1a1a'
+hc attr theme.normal.outer_color '#ffffe7'
+hc attr theme.active.inner_color '#b12c1a'
+hc attr theme.active.outer_color '#ffffe7'
+hc attr theme.urgent.inner_color '#611819'
+hc attr theme.urgent.outer_color '#ffffe7'
+hc attr theme.background_color '#141414'
+
+hc set window_gap 13
+hc set frame_gap 13
+hc set frame_padding 0
+hc set smart_window_surroundings off
+hc set smart_frame_surroundings off
+hc set mouse_recenter_gap 0
+hc set focus_follows_mouse 1
+
+hc unrule -F
+hc rule focus=on
+hc rule floatplacement=smart
+hc rule windowtype~'_NET_WM_WINDOW_TYPE_(DIALOG|UTILITY|SPLASH)' floating=on
+hc rule windowtype='_NET_WM_WINDOW_TYPE_DIALOG' focus=on
+hc rule windowtype~'_NET_WM_WINDOW_TYPE_(NOTIFICATION|DOCK|DESKTOP)' manage=off
+hc rule fixedsize floating=on
+
+hc set tree_style '╾│ ├└╼─┐'
+
+hc unlock
+hc detect_monitors
+
+feh --bg-scale ~/wallpapers/wallpapers/boats.png &
+pkill -x polybar
+polybar &

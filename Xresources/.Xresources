@@ -1,0 +1,31 @@
+XTerm*background: #ffffe7
+XTerm*foreground: #1a1a1a
+XTerm*cursorColor: #1a1a1a
+XTerm*color0:  #1a1a1a
+XTerm*color1:  #611819
+XTerm*color2:  #435d51
+XTerm*color3:  #968a67
+XTerm*color4:  #105b82
+XTerm*color5:  #b48f78
+XTerm*color6:  #196c7c
+XTerm*color7:  #e5d0ad
+XTerm*color8:  #938f7a
+XTerm*color9:  #b12c1a
+XTerm*color10: #74988b
+XTerm*color11: #deba7f
+XTerm*color12: #8db8ce
+XTerm*color13: #f6c2a7
+XTerm*color14: #519eb0
+XTerm*color15: #fbeecc
+XTerm*renderFont: true
+XTerm*faceName: Fixed:size=9:antialias=false
+XTerm*cursorUnderLine: true
+XTerm*internalBorder: 6
+XTerm*borderWidth: 0
+XTerm*selectToClipboard: true
+XTerm*VT100.translations: #override
+Ctrl Shift <key>C: copy-selection(CLIPBOARD)
+Ctrl Shift <key>V: insert-selection(CLIPBOARD)
+XTerm*decTerminalID: vt340
+XTerm*numColorRegisters: 256
+
