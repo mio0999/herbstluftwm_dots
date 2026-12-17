@@ -85,8 +85,8 @@ hc attr theme.urgent.inner_color '#611819'
 hc attr theme.urgent.outer_color '#ffffe7'
 hc attr theme.background_color '#141414'
 
-hc set window_gap 13
-hc set frame_gap 13
+hc set window_gap 9
+hc set frame_gap 14
 hc set frame_padding 0
 hc set smart_window_surroundings off
 hc set smart_frame_surroundings off
